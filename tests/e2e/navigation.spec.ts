@@ -15,7 +15,7 @@ test("mobile selection focuses the destination instead of the menu trigger", asy
   const dialog = page.getByRole("dialog", { name: "Menu" }); await expect(dialog).toBeVisible();
   await dialog.getByRole("link", { name: /§3 About/ }).click();
   await expect(dialog).not.toBeVisible(); await expect(page).toHaveURL(/#about$/);
-  expect(await page.evaluate(() => document.activeElement?.closest("section")?.id)).toBe("about");
+  await expect.poll(() => page.evaluate(() => document.activeElement?.closest("section")?.id)).toBe("about");
 });
 
 test("skip link transfers focus", async ({ page }) => {
